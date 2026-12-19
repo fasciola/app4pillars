@@ -21,9 +21,9 @@ for (const route of expected) {
   assert(html.includes(`rel="canonical" href="${canonical}"`), `Missing canonical: ${route}`);
   assert(html.includes('name="description"'), `Missing description: ${route}`);
   assert(html.includes('name="robots" content="index, follow'), `Non-indexable route: ${route}`);
-  assert(/<h1[\\s>]/i.test(html), `No crawlable H1: ${route}`);
-  assert(/<div id="root">[\\s\\S]+<\\/div>/.test(html), `No pre-rendered content: ${route}`);
-  const match = html.match(/<script id="seo-schema" type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/);
+  assert(/<h1[\s>]/i.test(html), `No crawlable H1: ${route}`);
+  assert(/<div id="root">[\s\S]+<\\/div>/.test(html), `No pre-rendered content: ${route}`);
+  const match = html.match(/<script id="seo-schema" type="application\\/ld\+json">([\s\S]*?)<\\/script>/);
   assert(match, `Missing JSON-LD: ${route}`);
   const schema = JSON.parse(match[1]);
   assert(schema['@context'] === 'https://schema.org', `Invalid schema context: ${route}`);
