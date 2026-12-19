@@ -78,7 +78,7 @@ const sitemap = [
   ...canonicalUrls.map((url) => `  <url><loc>${xmlEscape(url)}</loc></url>`),
   '</urlset>',
   '',
-].join('\\n');
+].join('\n');
 await writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
 
 console.log(`Prerendered: ${routes.map((route) => route.path).join(' ')} and 404.html`);
