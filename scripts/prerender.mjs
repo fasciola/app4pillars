@@ -65,4 +65,20 @@ const notFoundHtml = applySeo(rootHtml, notFoundRoute.seo).replace(
 );
 await writeFile(path.join(dist, '404.html'), notFoundHtml, 'utf8');
 
+// Keep the sitemap synchronized with the actual pre-rendered routes. Do not
+// invent lastmod dates; add them only when supported by content change history.
+const xmlEscape = (value) => String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const canonicalUrls = routes.map((route) => route.seo.canonical);
+if (new Set(canonicalUrls).size !== canonicalUrls.length) {
+  throw new Error('Duplicate canonical URLs in route SEO configuration');
+}
+const sitemap = [
+  '<?xml version="1.0" encoding="UTF-8"?>',
+  '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+  ...canonicalUrls.map((url) => `  <url><loc>${xmlEscape(url)}</loc></url>`),
+  '</urlset>',
+  '',
+].join('\\n');
+await writeFile(path.join(dist, 'sitemap.xml'), sitemap, 'utf8');
+
 console.log(`Prerendered: ${routes.map((route) => route.path).join(' ')} and 404.html`);
