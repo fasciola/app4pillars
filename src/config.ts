@@ -93,7 +93,7 @@ export const servicesConfig: ServicesConfig = {
     },
     {
       title: "Next-Gen Performance",
-      description: "Sub-second load times, perfect Lighthouse scores, and fluid 60fps animations. Technical excellence as a foundation, not an afterthought.",
+      description: "Performance-conscious pages, measurable Core Web Vitals, and smooth, accessible interactions. Technical excellence as a foundation, not an afterthought.",
       icon: "Zap",
       image: "/expertise/performance.webp",
     },
